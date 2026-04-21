@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Data (büyük dosyalar github'a gitmesin)
+data/raw/
+data/processed/
+
+# macOS
+.DS_Store
+
+# VS Code / Antigravity
+.vscode/
+
+# Env
+.env

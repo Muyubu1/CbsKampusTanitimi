@@ -1,0 +1,14 @@
+# Python 3.11 + conda-forge kanalı ile kurulum önerisi:
+#   conda create -n cbs python=3.11 -y
+#   conda activate cbs
+#   conda install -c conda-forge geopandas shapely pandas fiona pyogrio -y
+#   pip install requests
+#
+# Saf pip kullanılacaksa (geopandas GDAL gerektirir, macOS/Windows'ta
+# conda-forge çok daha sağlam):
+geopandas>=1.0
+shapely>=2.0
+pandas>=2.0
+fiona>=1.10
+pyogrio>=0.9
+requests>=2.30
