@@ -1,0 +1,35 @@
+osm_id,name,kategori,tip,yog_sabah,yog_ogle,yog_ikindi,yog_aksam,yog_ortalama,yog_peak_zaman
+2793161259,Düzce Üniversitesi Kütüphanesi,kultur,Kütüphane,5,5,6,9,6.2,aksam
+2793163189,Düzce Üniversitesi Yemekhanesi,sosyal,Restoran / Yemekhane,2,9,7,1,4.8,ogle
+2816069901,Ziraat Bankası ATM,ticaret,ATM,3,4,6,4,4.2,ikindi
+2816073702,Türkiye İş Bankası,ticaret,ATM,5,6,7,3,5.2,ikindi
+2816074081,Halkbank,ticaret,ATM,4,5,6,2,4.2,ikindi
+2818816572,Anfi Tiyatro,kultur,Tiyatro,3,5,6,7,5.2,aksam
+2883994194,Bankamatik,ticaret,ATM,3,5,6,2,4.0,ikindi
+2884006501,,kultur,Park,3,4,7,8,5.5,aksam
+2884006502,,kultur,Park,5,4,7,8,6.0,aksam
+2884015533,,ulasim,Otopark,8,4,8,5,6.2,sabah
+2906188468,Ahsen Eczanesi,saglik,Eczane,7,6,8,3,6.0,ikindi
+2930681528,Kampüs Kafe,sosyal,Kafe,4,9,6,1,5.0,ogle
+3010244366,Sosyal Tesisler Otoparkı,ulasim,Otopark,10,4,7,6,6.8,sabah
+3176447465,Otobüs Durakları,ulasim,Peron,8,3,8,6,6.2,sabah
+3330992462,N Kolay (Aktif Nokta),ticaret,ATM,5,5,7,3,5.0,ikindi
+3330995802,,ulasim,Otobüs Durağı,9,4,7,4,6.0,sabah
+3330995803,,ulasim,Otobüs Durağı,8,5,9,6,7.0,ikindi
+3330995804,,ulasim,Otobüs Durağı,8,4,8,5,6.2,sabah
+4459567045,Çardak,ulasim,Barınak,8,3,9,5,6.2,ikindi
+4461856029,Kantin,sosyal,Restoran / Yemekhane,2,10,7,3,5.5,ogle
+4461856030,,ulasim,Otopark,8,4,9,5,6.5,ikindi
+4466674259,Çardak,ulasim,Barınak,10,5,7,4,6.5,sabah
+4489397794,Ara Sıcak Aperatif,sosyal,Fast Food,4,9,7,2,5.5,ogle
+4489397795,Murat Market,ticaret,Market,3,5,8,2,4.5,ikindi
+12468795901,Rektörlük ve İdari Birimler Binası,akademik,Üniversite Noktası,8,8,8,2,6.5,sabah
+12468799401,Rektörlük ve İdari Birimler Binası,akademik,Üniversite Noktası,6,10,10,4,7.5,ogle
+13370191272,Çay Ocağı,sosyal,Fast Food,4,10,7,3,6.0,ogle
+13370203696,,ulasim,Otopark,10,5,7,6,7.0,sabah
+13370203697,,ulasim,Otopark,10,5,7,5,6.8,sabah
+13370249092,,ulasim,Otopark,10,4,8,6,7.0,sabah
+13370249093,,ulasim,Otopark,9,5,8,6,7.0,sabah
+13440291458,Hastane Acil Girişi,saglik,Hastane,5,6,7,4,5.5,ikindi
+13440291459,,ulasim,Otopark,9,5,9,6,7.2,sabah
+13723320035,Genç Kırtasiye,ticaret,Kırtasiye,5,4,8,3,5.0,ikindi

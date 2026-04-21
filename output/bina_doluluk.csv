@@ -1,0 +1,45 @@
+osm_id,name,kategori,doluluk_yuzde
+174078540,Poliklinik Binası,saglik,55.0
+263507067,Rektörlük,akademik,69.0
+263507809,Teknoloji-Eğitim Fakültesi A Blok,akademik,67.0
+263507810,Teknoloji Fakültesi B Blok,akademik,72.0
+263507813,Teknoloji Fakültesi E Blok,akademik,70.0
+263507814,Teknoloji Fakültesi F Blok,akademik,75.0
+263507815,Teknoloji-İlahiyat Fakültesi G Blok,akademik,66.0
+263507818,Mühendislik Fakültesi B Blok,akademik,72.0
+263507819,Mühendislik Fakültesi Dekanlık,akademik,74.0
+284676689,Lojmanlar,konut,62.0
+286553284,Düzce Üniversitesi Geleneksel Tıp Merkezi,saglik,64.0
+297173257,Fen Edebiyat Fakültesi,akademik,65.0
+297173258,Hakime Erciyas Yabancı Diller Okulu,akademik,73.0
+303185355,Fen Edebiyat Fakültesi,akademik,71.0
+326455875,Düzce Üniversitesi Hastanesi,saglik,64.0
+326455876,Düzce Üniversitesi Morfoloji Binası,saglik,60.0
+356911821,Merkezi Derslikler,akademik,74.0
+356911822,,teknoloji,50.5
+448990514,,akademik,71.0
+448990515,,akademik,71.0
+448990516,,akademik,67.0
+448990520,Orman Fakültesi,akademik,65.0
+448990522,Yüzme Havuzu,spor,51.0
+449048262,Halkbank,ticaret,43.5
+449048267,Ziraat Bankası ATM,ticaret,48.5
+449048272,Türkiye İş Bankası,ticaret,44.5
+449730984,DÜBİT,teknoloji,43.5
+449730987,Düzce Üniversitesi  Girişi,ulasim,62.0
+454165968,Lojmanlar,konut,63.0
+454165969,Lojmanlar,konut,62.0
+477229082,Teknoloji Fakültesi D Blok,akademik,67.0
+477229083,Teknoloji Fakültesi C Blok,akademik,71.0
+1326138722,Radyo-Televizyon Uygulama ve Araştırma Merkezi,teknoloji,51.5
+1326138724,,saglik,63.0
+1457860856,Mehmet Akif Ersoy Eğitim ve Kültür Merkezi,akademik,69.0
+1457860857,,diger,36.5
+1457864826,,diger,29.5
+1457864828,,diger,33.5
+1462049819,Düzce Üniversitesi Hastane Girişi,saglik,56.0
+1462054761,Düzce Üniversitesi Mimarlık ve Şehir Bölge Planlama Bölümü,akademik,65.0
+1462054762,Düzce Üniversitesi Girişi,ulasim,69.0
+1465389600,,diger,27.5
+1465389601,,diger,29.5
+1465390336,Düzce Üniversitesi İlahiyat Fakültesi Uygulama Cami,kultur,55.0
