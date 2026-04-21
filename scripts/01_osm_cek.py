@@ -19,6 +19,7 @@ QGIS'in direkt açabileceği tek bir GeoPackage (.gpkg) dosyası üretir.
 from __future__ import annotations
 
 import time
+import unicodedata
 from pathlib import Path
 
 import geopandas as gpd
@@ -49,8 +50,8 @@ GPKG_PATH = OUTPUT_DIR / "kampus.gpkg"
 # ---------------------------------------------------------------------------
 # Bina kategori eşleştirmesi — isim anahtar sözcüklerine göre
 # ---------------------------------------------------------------------------
-BUILDING_CATEGORY_RULES = [
-    # (kategori, [anahtar kelimeler — küçük harfle eşleşir])
+BUILDING_CATEGORY_RULES_RAW = [
+    # (kategori, [insan-okur anahtar kelimeler — runtime'da fold_turkish'ten geçer])
     ("akademik", [
         "fakülte", "fakultesi", "dekanlık", "dekanlik", "dekan",
         "derslik", "anfi", "bölüm", "bolum", "yüksekokul", "yuksekokul",
@@ -66,12 +67,31 @@ BUILDING_CATEGORY_RULES = [
                   "daire", "koordinatörlük", "koordinatorluk"]),
     ("konut",    ["yurt", "lojman", "kyk", "pansiyon", "konut"]),
     ("ulasim",   ["otopark", "giriş", "giris", "kavşak", "kavsak",
-                  "durağı", "duragi", "durak"]),
+                  "durağı", "duragi", "durak", "minibüs", "minibus",
+                  "otobüs", "otobus", "taksi", "servis aracı", "servis araci"]),
     ("cocuk",    ["kreş", "kres", "anaokulu"]),
     ("teknoloji",["teknopark", "teknokent", "dübit", "dubit", "tübitak",
                   "tubitak", "ar-ge", "araştırma", "arastirma", "ofis"]),
     ("ticaret",  ["banka", "atm", "market", "dükkan", "dukkan", "kooperatif"]),
 ]
+
+
+def fold_turkish(s: str) -> str:
+    """Türkçe karakterleri ASCII'ye katla ve küçük harfe çevir.
+    'DÜBİT' -> 'dubit', 'Ormancılık' -> 'ormancilik'."""
+    if not s:
+        return ""
+    s = s.replace("ı", "i").replace("I", "i")  # NFKD'nin atladığı dotless i
+    s = unicodedata.normalize("NFKD", s)
+    s = s.encode("ASCII", "ignore").decode("ASCII")
+    return s.lower()
+
+
+BUILDING_CATEGORY_RULES = [
+    (cat, [fold_turkish(kw) for kw in kws])
+    for cat, kws in BUILDING_CATEGORY_RULES_RAW
+]
+
 
 POI_CATEGORY_MAP = {
     # amenity
@@ -165,7 +185,7 @@ def overpass_query(query: str, max_retries: int = 3, timeout: int = 90) -> dict:
 # ---------------------------------------------------------------------------
 def classify_building(tags: dict) -> str:
     """Bina adı + building tipine göre kategori belirler."""
-    name = (tags.get("name") or "").lower()
+    name = fold_turkish(tags.get("name") or "")
     btype = (tags.get("building") or "").lower()
     amenity = (tags.get("amenity") or "").lower()
 
@@ -178,6 +198,10 @@ def classify_building(tags: dict) -> str:
         return "kultur"
     if amenity in {"cafe", "restaurant", "fast_food", "bar"}:
         return "sosyal"
+    if amenity in {"bank", "atm", "post_office"}:
+        return "ticaret"
+    if amenity == "parking":
+        return "ulasim"
 
     # Sonra building tipine bak
     if btype in {"dormitory", "apartments", "residential", "house"}:
@@ -190,8 +214,12 @@ def classify_building(tags: dict) -> str:
         return "saglik"
     if btype in {"sports_hall", "stadium"}:
         return "spor"
+    if btype in {"industrial", "warehouse"}:
+        return "teknoloji"
+    if btype in {"commercial", "retail"}:
+        return "ticaret"
 
-    # Son çare: isim eşleştirmesi
+    # Son çare: isim eşleştirmesi (name zaten fold'lanmış, kurallar da)
     for category, keywords in BUILDING_CATEGORY_RULES:
         for kw in keywords:
             if kw in name:
